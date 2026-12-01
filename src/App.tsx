@@ -287,6 +287,10 @@ export default function App() {
   const isBlogIndex = location.pathname === '/blog' || location.pathname === '/blog/';
   const isBlogDetail = location.pathname.startsWith('/blog/') && slug;
   const isBlogView = isBlogIndex || isBlogDetail;
+  const isPrivacyPolicy = location.pathname === '/privacy-policy' || location.pathname === '/privacy-policy/';
+  const isTerms = location.pathname === '/terms' || location.pathname === '/terms/';
+  const isRefundPolicy = location.pathname === '/refund-policy' || location.pathname === '/refund-policy/';
+  const isLegalView = isPrivacyPolicy || isTerms || isRefundPolicy;
   const activeBlog = isBlogDetail ? BLOGS.find(b => b.slug === slug) : null;
 
   const [clinic, setClinic] = useState<any>(null);
@@ -832,7 +836,7 @@ export default function App() {
         </div>
       </nav>
 
-      {!isBlogView ? (
+      {!isBlogView && !isLegalView ? (
         <>
           {/* SECTION 1: HERO */}
       <section className="bg-white pt-6 pb-8 sm:pb-20 px-4 sm:px-6 relative overflow-hidden">
@@ -2318,6 +2322,91 @@ export default function App() {
         </div>
       )}
 
+      {isLegalView && (
+        <div className="pt-32 pb-24 max-w-4xl mx-auto px-6 relative z-10 min-h-[60vh]">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:text-[#5b72ff] transition-colors mb-8"
+          >
+            &larr; Back to Home
+          </Link>
+
+          {isPrivacyPolicy && (
+            <div className="space-y-6 text-neutral-700">
+              <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-neutral-900">Privacy Policy</h1>
+              <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Last Updated: December 2026 • YOUR DENTIST Patna</p>
+              <p className="leading-relaxed">
+                At <strong>YOUR DENTIST</strong> (operated by Dr. Aryan Parmar, New Patliputra Colony, Patna, Bihar 800013), we are committed to protecting your privacy and personal health information.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">1. Information We Collect</h2>
+              <p className="leading-relaxed">
+                When you book an appointment, request a consultation, or make a payment on <strong>yourdentistpatna.in</strong>, we may collect your name, phone number, email address, preferred appointment date/time, and treatment details.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">2. How We Use Your Information</h2>
+              <p className="leading-relaxed">
+                Your information is used strictly to schedule and confirm dental appointments, provide clinical care, process treatment payments securely via Razorpay, and send appointment reminders via WhatsApp, SMS, or phone.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">3. Payment Security</h2>
+              <p className="leading-relaxed">
+                All online payments are processed securely through <strong>Razorpay</strong>. We do not store your credit/debit card numbers, CVV, or banking credentials on our servers.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">4. Contact Us</h2>
+              <p className="leading-relaxed">
+                For any privacy-related questions, contact us at <strong>+91 62014 78033</strong> or visit us at Tara Kunj, 1F/111, Beside Lotus Apartment, New Patliputra Colony, Patna, Bihar 800013.
+              </p>
+            </div>
+          )}
+
+          {isTerms && (
+            <div className="space-y-6 text-neutral-700">
+              <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-neutral-900">Terms &amp; Conditions</h1>
+              <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Last Updated: December 2026 • YOUR DENTIST Patna</p>
+              <p className="leading-relaxed">
+                Welcome to <strong>YOUR DENTIST Patna</strong> (<code>yourdentistpatna.in</code>). By accessing this website or booking a dental consultation/treatment, you agree to the following terms and conditions.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">1. Clinical Consultations &amp; Appointments</h2>
+              <p className="leading-relaxed">
+                Appointments booked online are subject to clinical availability. Treatment plans, timelines, and final costs (in INR) are confirmed by Dr. Aryan Parmar following an in-person clinical examination and diagnostic scan.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">2. Payments &amp; Pricing</h2>
+              <p className="leading-relaxed">
+                All prices listed on the website are in Indian Rupees (INR). Payments for consultations, aligners, implants, and restorative procedures can be made at the clinic or online via Razorpay.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">3. Medical Disclaimer</h2>
+              <p className="leading-relaxed">
+                Content, blogs, and before/after case studies on this website are for patient education only and do not substitute for an in-person dental diagnosis.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">4. Governing Law</h2>
+              <p className="leading-relaxed">
+                These terms are governed by the laws of India, with jurisdiction in Patna, Bihar.
+              </p>
+            </div>
+          )}
+
+          {isRefundPolicy && (
+            <div className="space-y-6 text-neutral-700">
+              <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-neutral-900">Refund &amp; Cancellation Policy</h1>
+              <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Last Updated: December 2026 • YOUR DENTIST Patna</p>
+              <p className="leading-relaxed">
+                At <strong>YOUR DENTIST Patna</strong>, we strive to provide transparent and patient-friendly scheduling and billing.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">1. Appointment Cancellations</h2>
+              <p className="leading-relaxed">
+                Patients may reschedule or cancel an appointment at least <strong>24 hours</strong> prior to the scheduled slot by calling <strong>+91 62014 78033</strong>.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">2. Refund Eligibility</h2>
+              <p className="leading-relaxed">
+                If an advance payment or booking fee was made online and the appointment is cancelled at least 24 hours in advance, a full refund will be initiated. For custom-fabricated prosthetics (such as clear aligners, zirconia crowns, or veneers) where lab fabrication has already commenced, only the unutilized clinical balance is eligible for refund.
+              </p>
+              <h2 className="text-lg font-black uppercase text-neutral-900 pt-2">3. Refund Processing Timeline</h2>
+              <p className="leading-relaxed">
+                Approved refunds are processed within <strong>5–7 business days</strong> and credited back to the original payment method used during the transaction.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* FOOTER */}
       <footer className="bg-neutral-950 text-neutral-400 border-t border-white/5 pt-16 pb-12 px-6 relative z-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-white/5 pb-12">
@@ -2366,6 +2455,11 @@ export default function App() {
 
         <div className="max-w-6xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[9px] text-neutral-500 font-black uppercase tracking-widest font-mono">
           <span>© 2026 YOUR DENTIST Patna. All rights reserved.</span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
+            <Link to="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link>
+          </div>
           <span className="flex items-center gap-1.5">
             <span>Powered & Financed by</span>
             <a
